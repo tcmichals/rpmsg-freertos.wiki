@@ -1,0 +1,26 @@
+# Basic text drawing
+            Linux (A9)
+                   --------------------------------------- |  M4 | ---------------|
+                   |                                                              |
+                rpmsg/virtualio                                                   |
+                   |                                                      |----------------------|
+                   |                                                      |        |             |
+              ----------------                                          rpmsg usr rpmsg tty   rpmsg endpt
+             |  rpmsg_neo.c |        *  misc type of driver                                   (Ethernet)
+              ---------------        *  registers with rpmsg_driver                               |
+                   |                                                                             LwiP
+         --------------------------------------------------- 
+         |                      |                       |
+  -----------------    --------------------      -------------------
+  |rpmsg_neo_tty.c |    | rpmsg_neoproxy.c |     | rpmsg_ethernet.c |
+  |------------------   --------------------     ------------------
+       |                       |                        |
+       |                       |                        |
+       |                       |                      (rpmsg0) <--- device name
+      (tty)               ( clear up to user )          |
+      /dev/ttyRPMSG           /dev/rpmsg0               |
+                                                      ---------
+                                                      | TCP/IP |
+
+
+
